@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ | My Portfolio</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+    <a href="/" class="logo">NGUYEN<span>.</span></a>
+
+    <nav>
+        <a href="/">Trang chủ</a>
+        <a href="/about">Giới thiệu</a>
+        <a href="/skills">Kỹ năng</a>
+        <a href="/hobbies">Sở thích</a>
+        <a href="/contact" class="active">Liên hệ</a>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <section class="page-title">
+        <p>CONTACT ME</p>
+        <h1>Thông tin liên hệ</h1>
+        <span>Rất vui khi được kết nối và trao đổi với bạn</span>
+    </section>
+
+    <section class="contact-container">
+
+        <div class="contact-info">
+
+            <h2>Kết nối với tôi</h2>
+
+            <p>
+                Nếu bạn muốn trao đổi về học tập,
+                công nghệ hoặc lập trình, hãy liên hệ với tôi.
+            </p>
+
+            <div class="contact-item">
+                <span>📧</span>
+                <div>
+                    <h3>Email</h3>
+                    <p>example@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <span>📍</span>
+                <div>
+                    <h3>Địa chỉ</h3>
+                    <p>Việt Nam</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <span>🎓</span>
+                <div>
+                    <h3>Nghề nghiệp</h3>
+                    <p>Sinh viên Công nghệ thông tin</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="contact-form">
+
+            <h2>Gửi lời nhắn</h2>
+
+            <form action="#" method="get">
+
+                <label for="name">Họ và tên</label>
+                <input type="text" id="name" name="name"
+                    placeholder="Nhập họ và tên" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email"
+                    placeholder="Nhập email" required>
+
+                <label for="message">Nội dung</label>
+                <textarea id="message" name="message"
+                    placeholder="Nhập nội dung liên hệ..."
+                    rows="5" required></textarea>
+
+                <button type="submit" class="btn">Gửi thông tin</button>
+
+            </form>
+
+            <p class="note">
+                Đây là biểu mẫu giao diện minh họa,
+                chưa tích hợp chức năng gửi dữ liệu lên máy chủ.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 NGUYEN PORTFOLIO | Built with Node.js & Express</p>
+</footer>
+
+</body>
+</html>

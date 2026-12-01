@@ -1,0 +1,22 @@
+
+{
+  "name": "bt01",
+  "version": "1.0.0",
+  "description": "Website ca nhan xay dung bang Node.js va Express Framework",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "portfolio",
+    "website"
+  ],
+  "author": "Nguyen",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

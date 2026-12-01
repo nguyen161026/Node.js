@@ -1,0 +1,208 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: #0f172a;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #38bdf8;
+}
+
+.container {
+    width: 85%;
+    max-width: 1000px;
+    margin: 50px auto;
+    flex: 1;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 25px;
+    background: linear-gradient(135deg, #0f172a, #0369a1);
+    color: white;
+    border-radius: 18px;
+}
+
+.subtitle {
+    color: #7dd3fc;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    color: #7dd3fc;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 25px;
+    background: #0ea5e9;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0284c7;
+}
+
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.card h1 {
+    color: #0369a1;
+    margin-bottom: 25px;
+}
+
+.card p {
+    line-height: 2;
+}
+
+.skill {
+    margin: 25px 0;
+}
+
+.skill p {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.progress {
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: #0ea5e9;
+    border-radius: 20px;
+}
+
+.hobby-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.hobby {
+    background: #f0f9ff;
+    padding: 25px;
+    border-radius: 12px;
+    font-size: 35px;
+    text-align: center;
+}
+
+.hobby h3 {
+    font-size: 20px;
+    margin: 12px 0;
+    color: #0369a1;
+}
+
+.hobby p {
+    font-size: 14px;
+}
+
+.note {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.error {
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.error h1 {
+    font-size: 90px;
+    color: #ef4444;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    background: #0f172a;
+    color: white;
+}
+
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hobby-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 92%;
+    }
+}
