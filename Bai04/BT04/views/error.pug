@@ -1,0 +1,10 @@
+extends layout
+
+block content
+  h1 Đã xảy ra lỗi xử lý
+  .alert-error
+    p
+      strong Mã trạng thái:
+      |  #{statusCode || 500}
+    p= message || "Không thể xử lý yêu cầu của bạn."
+  a.btn-link(href="/") ← Quay lại trang nhập điểm

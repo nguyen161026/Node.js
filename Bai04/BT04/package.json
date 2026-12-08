@@ -1,0 +1,13 @@
+{
+  "name": "bt04",
+  "version": "1.0.0",
+  "description": "Ung dung tinh diem trung binh va xep loai hoc tap voi Express va Pug",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "pug": "^3.0.3"
+  }
+}

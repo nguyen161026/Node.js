@@ -1,0 +1,78 @@
+extends layout
+
+block content
+  h1 Hệ Thống Tính Điểm Trung Bình & Xếp Loại
+  p.subtitle Trọng số tính điểm: Thường xuyên (20%) + Giữa kỳ (30%) + Cuối kỳ (50%) — Thang điểm 0 đến 10.
+
+  if errors && errors.length > 0
+    .alert-error
+      strong Vui lòng kiểm tra lại dữ liệu nhập:
+      ul
+        each err in errors
+          li= err
+
+  form(action="/calculate" method="POST")
+    .form-group
+      label(for="fullName") Họ và tên sinh viên
+      input#fullName(
+        type="text"
+        name="fullName"
+        placeholder="Ví dụ: Nguyễn Minh Anh"
+        value=formData ? formData.fullName : ""
+      )
+
+    .grid-3
+      .form-group
+        label(for="regularScore") Điểm thường xuyên (20%)
+        input#regularScore(
+          type="number"
+          step="0.1"
+          min="0"
+          max="10"
+          name="regularScore"
+          placeholder="0 - 10"
+          value=formData ? formData.regularScore : ""
+        )
+
+      .form-group
+        label(for="midtermScore") Điểm giữa kỳ (30%)
+        input#midtermScore(
+          type="number"
+          step="0.1"
+          min="0"
+          max="10"
+          name="midtermScore"
+          placeholder="0 - 10"
+          value=formData ? formData.midtermScore : ""
+        )
+
+      .form-group
+        label(for="finalScore") Điểm cuối kỳ (50%)
+        input#finalScore(
+          type="number"
+          step="0.1"
+          min="0"
+          max="10"
+          name="finalScore"
+          placeholder="0 - 10"
+          value=formData ? formData.finalScore : ""
+        )
+
+    button(type="submit") Tính điểm và xếp loại
+
+  if result
+    .result-card
+      h2 Kết quả đánh giá học tập
+      p
+        strong Họ và tên:
+        |  #{result.fullName}
+      p
+        strong Điểm thành phần:
+        |  Thường xuyên #{result.regularScore} | Giữa kỳ #{result.midtermScore} | Cuối kỳ #{result.finalScore}
+      p
+        strong Điểm trung bình môn:
+        |  #{result.averageScore}
+      p
+        strong Xếp loại học tập:
+        |  
+        span.badge= result.grade
