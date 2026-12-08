@@ -68,8 +68,7 @@ NodeJS/
         │   ├── 03-product-detail.png
         │   ├── 04-search-product.png
         │   ├── 05-filter-price.png
-        │   ├── 06-not-found.png
-        │   └── 07-deploy-success.png
+        │   ├── 06-not-found.png 
         ├── index.js
         ├── package.json
         ├── package-lock.json
