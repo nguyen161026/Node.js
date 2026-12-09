@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Thêm Sách Mới</h1>
+      <a href="/" class="btn btn-secondary">Quay lại</a>
+    </div>
+
+    <% if (errors && errors.length > 0) { %>
+      <div class="alert-error">
+        <ul>
+          <% errors.forEach((err) => { %>
+            <li><%= err %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/books" method="POST" class="card">
+      <div class="form-group">
+        <label for="ma">Mã sách</label>
+        <input id="ma" name="ma" type="text" value="<%= formData.ma || '' %>" required />
+      </div>
+      <div class="form-group">
+        <label for="ten">Tên sách</label>
+        <input id="ten" name="ten" type="text" value="<%= formData.ten || '' %>" required />
+      </div>
+      <div class="form-group">
+        <label for="tacGia">Tác giả</label>
+        <input id="tacGia" name="tacGia" type="text" value="<%= formData.tacGia || '' %>" required />
+      </div>
+      <div class="form-group">
+        <label for="theLoai">Thể loại</label>
+        <input id="theLoai" name="theLoai" type="text" value="<%= formData.theLoai || '' %>" required />
+      </div>
+      <div class="form-group">
+        <label for="namXuatBan">Năm xuất bản</label>
+        <input id="namXuatBan" name="namXuatBan" type="number" value="<%= formData.namXuatBan || '' %>" required />
+      </div>
+      <div class="form-group">
+        <label for="soLuong">Số lượng</label>
+        <input id="soLuong" name="soLuong" type="number" value="<%= formData.soLuong || '' %>" required />
+      </div>
+      <button type="submit" class="btn">Lưu sách</button>
+    </form>
+  </div>
+</body>
+</html>

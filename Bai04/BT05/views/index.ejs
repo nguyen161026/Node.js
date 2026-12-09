@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Quản Lý Thư Viện Sách (MVC)</h1>
+      <a href="/books/create" class="btn">+ Thêm sách</a>
+    </div>
+
+    <% if (message) { %>
+      <div class="alert-success"><%= message %></div>
+    <% } %>
+
+    <form action="/" method="GET" class="search-box">
+      <input
+        type="text"
+        name="q"
+        placeholder="Tìm theo mã, tên sách, tác giả..."
+        value="<%= q %>"
+      />
+      <select name="category">
+        <option value="all" <%= category === 'all' ? 'selected' : '' %>>Tất cả thể loại</option>
+        <% categories.forEach((tl) => { %>
+          <option value="<%= tl %>" <%= category === tl ? 'selected' : '' %>><%= tl %></option>
+        <% }) %>
+      </select>
+      <button type="submit" class="btn">Tìm kiếm</button>
+      <a href="/" class="btn btn-secondary">Đặt lại</a>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Mã</th>
+          <th>Tên sách</th>
+          <th>Tác giả</th>
+          <th>Thể loại</th>
+          <th>Năm XB</th>
+          <th>Số lượng</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (books.length === 0) { %>
+          <tr>
+            <td colspan="7">Không tìm thấy sách phù hợp.</td>
+          </tr>
+        <% } %>
+        <% books.forEach((book) => { %>
+          <tr>
+            <td><%= book.ma %></td>
+            <td><%= book.ten %></td>
+            <td><%= book.tacGia %></td>
+            <td><%= book.theLoai %></td>
+            <td><%= book.namXuatBan %></td>
+            <td><%= book.soLuong %></td>
+            <td class="actions">
+              <a href="/books/<%= book.ma %>" class="btn">Chi tiết</a>
+              <a href="/books/<%= book.ma %>/edit" class="btn btn-secondary">Sửa</a>
+              <form action="/books/<%= book.ma %>/delete" method="POST" onsubmit="return confirm('Xóa sách này?');">
+                <button type="submit" class="btn btn-danger">Xóa</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

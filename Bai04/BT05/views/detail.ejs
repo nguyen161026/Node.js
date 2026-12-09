@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Chi Tiết Sách</h1>
+      <a href="/" class="btn btn-secondary">Quay lại danh sách</a>
+    </div>
+    <div class="card">
+      <p><strong>Mã sách:</strong> <%= book.ma %></p>
+      <p><strong>Tên sách:</strong> <%= book.ten %></p>
+      <p><strong>Tác giả:</strong> <%= book.tacGia %></p>
+      <p><strong>Thể loại:</strong> <%= book.theLoai %></p>
+      <p><strong>Năm xuất bản:</strong> <%= book.namXuatBan %></p>
+      <p><strong>Số lượng:</strong> <%= book.soLuong %></p>
+      <div class="actions" style="margin-top: 16px;">
+        <a href="/books/<%= book.ma %>/edit" class="btn">Chỉnh sửa</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
