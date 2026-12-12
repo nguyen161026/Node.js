@@ -3,20 +3,55 @@
 - **Sinh viên:** A Nguyên
 - **Lớp:** CD_CNTT18B
 - **Ngành:** Công nghệ Thông tin — Trường Cao đẳng Kỹ thuật Công nghệ Nha Trang
+- **Môn học / Bài thực hành:** Bài 5 — Xây dựng ứng dụng web hướng máy chủ (`RESTful API`)
 - **Công nghệ sử dụng:** Node.js, Express, MongoDB (Mongoose), dotenv, cors, Postman
 
 ---
 
-## Tổng quan hệ thống & Cấu trúc thư mục
+## Mục lục
 
-Ứng dụng xây dựng hệ thống RESTful API quản lý công việc hằng ngày, trao đổi dữ liệu dưới dạng JSON và lưu trữ trong MongoDB. Mỗi công việc bao gồm:
-- `title` (Tiêu đề — bắt buộc)
-- `description` (Mô tả)
-- `dueDate` (Thời hạn — bắt buộc)
-- `priority` (Mức độ ưu tiên: `low`, `medium`, `high`)
-- `status` (Trạng thái: `pending`, `in-progress`, `completed`)
+1. [Tổng quan hệ thống & Mô hình dữ liệu](#1-tổng-quan-hệ-thống--mô-hình-dữ-liệu)
+2. [Kiến trúc phân tầng & Cấu trúc thư mục trên GitHub](#2-kiến-trúc-phân-tầng--cấu-trúc-thư-mục-trên-github)
+3. [Đặc tả chi tiết các API Endpoints & Mã trạng thái HTTP](#3-đặc-tả-chi-tiết-các-api-endpoints--mã-trạng-thái-http)
+4. [Phần 1: Thực thi trên máy cá nhân (`localhost`) & Kiểm thử Postman](#4-phần-1-thực-thi-trên-máy-cá-nhân-localhost--kiểm-thử-postman)
+5. [Phần 2: Triển khai trên Free Host & Đường link ứng dụng](#5-phần-2-triển-khai-trên-free-host--đường-link-ứng-dụng)
 
-Cấu trúc thư mục trong repository:
+---
+
+## 1. Tổng quan hệ thống & Mô hình dữ liệu
+
+Hệ thống **QuanlyCV** cung cấp bộ **RESTful API** quản lý các công việc hằng ngày, giao tiếp qua định dạng **JSON** và lưu trữ dữ liệu bền vững trong **MongoDB** thông qua thư viện **Mongoose**.
+
+### Các trường dữ liệu của một công việc (`Task`)
+
+| Tên trường | Kiểu dữ liệu | Bắt buộc | Giá trị hợp lệ / Mặc định | Ý nghĩa |
+| :--- | :--- | :--- | :--- | :--- |
+| `_id` | `ObjectId` | Tự sinh | MongoDB sinh tự động | Mã định danh duy nhất của công việc |
+| `title` | `String` | Có (`required`) | Chuỗi tối đa 150 ký tự, `trim: true` | Tiêu đề công việc |
+| `description` | `String` | Không | Mặc định `""`, tối đa 1000 ký tự | Mô tả chi tiết công việc |
+| `dueDate` | `Date` | Có (`required`) | Định dạng ngày/giờ hợp lệ (ISO / Date) | Thời hạn hoàn thành công việc |
+| `priority` | `String` | Không | `"low"`, `"medium"`, `"high"` (mặc định `"medium"`) | Mức độ ưu tiên của công việc |
+| `status` | `String` | Không | `"pending"`, `"in-progress"`, `"completed"` (mặc định `"pending"`) | Trạng thái xử lý công việc |
+| `createdAt` | `Date` | Tự động | `timestamps: true` | Thời điểm tạo bản ghi |
+| `updatedAt` | `Date` | Tự động | `timestamps: true` | Thời điểm cập nhật bản ghi gần nhất |
+
+---
+
+## 2. Kiến trúc phân tầng & Cấu trúc thư mục trên GitHub
+
+Mã nguồn được tổ chức tách biệt rõ ràng theo mô hình phân tầng giúp dễ bảo trì, mở rộng và kiểm thử độc lập từng thành phần.
+
+### Vai trò các thành phần trong hệ thống
+
+| Thành phần / Tệp | Vai trò | Nhiệm vụ chính |
+| :--- | :--- | :--- |
+| `models/Task.js` | Tầng dữ liệu (Model) | Định nghĩa Schema và ràng buộc kiểm tra dữ liệu (`required`, `enum`, `maxlength`) với Mongoose |
+| `controllers/taskController.js` | Tầng xử lý (Controller) | Xử lý logic CRUD, lọc dữ liệu (`status`, `priority`), kiểm tra `ObjectId` hợp lệ và trả về mã HTTP + JSON |
+| `routes/taskRoutes.js` | Tầng định tuyến (Router) | Khai báo các endpoint `GET`, `POST`, `PUT`, `DELETE` và ánh xạ tới hàm xử lý tương ứng trong Controller |
+| `server.js` | Tầng khởi tạo (Server) | Cấu hình Express, middleware (`cors`, `express.json`), phục vụ giao diện tĩnh, xử lý lỗi tập trung và kết nối MongoDB |
+| `public/index.html` | Giao diện trực quan (UI) | Giao diện web tương tác trực tiếp với các API công việc thông qua `fetch` |
+
+### Cấu trúc thư mục nộp bài trên GitHub
 
 ```text
 NodeJS/
