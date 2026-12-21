@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuanlyCV — Quản lý công việc cá nhân</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      min-height: 100vh;
+      background:
+        linear-gradient(135deg, rgba(10, 25, 47, 0.7), rgba(15, 52, 67, 0.7)),
+        url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80')
+        center / cover fixed no-repeat;
+      color: #f8fafc;
+      padding: 28px 16px;
+    }
+    .container { max-width: 1020px; margin: 0 auto; }
+    .glass {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+    header {
+      padding: 22px 26px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    header h1 { font-size: 1.7rem; font-weight: 700; }
+    header p { color: rgba(248, 250, 252, 0.85); font-size: 0.9rem; margin-top: 4px; }
+    .badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .card { padding: 22px 26px; margin-bottom: 20px; }
+    .card h2 { font-size: 1.12rem; margin-bottom: 14px; }
+    .api-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 10px;
+    }
+    .api-box {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .method {
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      background: rgba(56, 189, 248, 0.25);
+      color: #7dd3fc;
+      min-width: 54px;
+      text-align: center;
+    }
+    .method.post { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; }
+    .method.put { background: rgba(245, 158, 11, 0.25); color: #fcd34d; }
+    .method.del { background: rgba(239, 68, 68, 0.25); color: #fca5a5; }
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .full-width { grid-column: 1 / -1; }
+    label { display: block; font-size: 0.84rem; margin-bottom: 6px; color: rgba(248, 250, 252, 0.92); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.5);
+      color: #fff;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #38bdf8; }
+    textarea { resize: vertical; min-height: 68px; }
+    .btn-gradient {
+      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%);
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toolbar {
+      padding: 16px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .task-list { display: grid; gap: 14px; }
+    .task-item {
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .task-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 5px; }
+    .task-title.completed { text-decoration: line-through; opacity: 0.65; }
+    .task-desc { font-size: 0.9rem; color: rgba(248, 250, 252, 0.86); margin-bottom: 10px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.78rem; }
+    .tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .tag.high { background: rgba(239, 68, 68, 0.35); border-color: rgba(248, 113, 113, 0.6); }
+    .tag.completed { background: rgba(16, 185, 129, 0.35); border-color: rgba(52, 211, 153, 0.6); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-sm {
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .btn-sm:hover { background: rgba(255, 255, 255, 0.28); }
+    .btn-del:hover { background: rgba(239, 68, 68, 0.7); }
+    .detail-box {
+      margin-top: 12px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      display: none;
+    }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+    .empty { padding: 32px; text-align: center; color: rgba(248, 250, 252, 0.82); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="glass">
+      <div>
+        <h1>QuanlyCV — Quản lý công việc cá nhân</h1>
+        <p>A Nguyên · Lớp CD_CNTT18B · RESTful API Node.js + MongoDB</p>
+      </div>
+      <div class="badge" id="taskCount">0 công việc</div>
+    </header>
+
+    <section class="glass card">
+      <h2>Danh sách RESTful API Endpoints</h2>
+      <div class="api-grid">
+        <div class="api-box"><span class="method">GET</span><span>/api/tasks — Danh sách công việc</span></div>
+        <div class="api-box"><span class="method">GET</span><span>/api/tasks/:id — Chi tiết công việc</span></div>
+        <div class="api-box"><span class="method post">POST</span><span>/api/tasks — Thêm công việc</span></div>
+        <div class="api-box"><span class="method put">PUT</span><span>/api/tasks/:id — Cập nhật công việc</span></div>
+        <div class="api-box"><span class="method del">DELETE</span><span>/api/tasks/:id — Xóa công việc</span></div>
+        <div class="api-box"><span class="method">GET</span><span>/api/tasks?status=completed — Lọc hoàn thành</span></div>
+        <div class="api-box"><span class="method">GET</span><span>/api/tasks?priority=high — Lọc ưu tiên cao</span></div>
+      </div>
+    </section>
+
+    <section class="glass card">
+      <h2>Thêm công việc mới (POST /api/tasks)</h2>
+      <form id="taskForm" class="grid-form">
+        <div>
+          <label for="title">Tiêu đề *</label>
+          <input type="text" id="title" placeholder="VD: Làm bài tập Bài 5" required />
+        </div>
+        <div>
+          <label for="dueDate">Thời hạn *</label>
+          <input type="datetime-local" id="dueDate" required />
+        </div>
+        <div>
+          <label for="priority">Mức độ ưu tiên</label>
+          <select id="priority">
+            <option value="low">Thấp (low)</option>
+            <option value="medium" selected>Trung bình (medium)</option>
+            <option value="high">Cao (high)</option>
+          </select>
+        </div>
+        <div>
+          <label for="status">Trạng thái</label>
+          <select id="status">
+            <option value="pending" selected>Chờ làm (pending)</option>
+            <option value="in-progress">Đang làm (in-progress)</option>
+            <option value="completed">Hoàn thành (completed)</option>
+          </select>
+        </div>
+        <div class="full-width">
+          <label for="description">Mô tả</label>
+          <textarea id="description" placeholder="Chi tiết công việc..."></textarea>
+        </div>
+        <div class="full-width">
+          <button type="submit" class="btn-gradient">+ Thêm công việc</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="glass toolbar">
+      <div class="filters">
+        <button class="filter-btn active" data-query="">Tất cả (/api/tasks)</button>
+        <button class="filter-btn" data-query="?status=completed">Đã hoàn thành (?status=completed)</button>
+        <button class="filter-btn" data-query="?priority=high">Ưu tiên cao (?priority=high)</button>
+      </div>
+      <button class="btn-sm" id="refreshBtn">Làm mới</button>
+    </section>
+
+    <pre class="detail-box" id="detailBox"></pre>
+    <section class="task-list" id="taskList"></section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const API_URL = '/api/tasks';
+    let currentQuery = '';
+
+    const showToast = (msg) => {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    };
+
+    const escapeHtml = (str) =>
+      String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    const loadTasks = async (query = currentQuery) => {
+      currentQuery = query;
+      try {
+        const res = await fetch(`${API_URL}${query}`);
+        const json = await res.json();
+        const tasks = json.data || [];
+        document.getElementById('taskCount').textContent = `${tasks.length} công việc`;
+
+        const list = document.getElementById('taskList');
+        if (!tasks.length) {
+          list.innerHTML = '<div class="glass empty">Chưa có công việc nào. Hãy thêm công việc mới ở trên hoặc test bằng Postman.</div>';
+          return;
+        }
+
+        list.innerHTML = tasks
+          .map((t) => {
+            const due = new Date(t.dueDate).toLocaleString('vi-VN');
+            const isDone = t.status === 'completed';
+            return `
+              <div class="glass task-item">
+                <div>
+                  <div class="task-title ${isDone ? 'completed' : ''}">${escapeHtml(t.title)}</div>
+                  <div class="task-desc">${escapeHtml(t.description || 'Không có mô tả')}</div>
+                  <div class="meta">
+                    <span class="tag">ID: ${t._id}</span>
+                    <span class="tag">Hạn: ${due}</span>
+                    <span class="tag ${t.priority === 'high' ? 'high' : ''}">Ưu tiên: ${t.priority}</span>
+                    <span class="tag ${isDone ? 'completed' : ''}">Trạng thái: ${t.status}</span>
+                  </div>
+                </div>
+                <div class="actions">
+                  <button class="btn-sm" onclick="viewDetail('${t._id}')">Chi tiết</button>
+                  <button class="btn-sm" onclick="editTask('${t._id}', '${escapeHtml(t.title)}', '${t.priority}', '${t.status}')">Sửa</button>
+                  <button class="btn-sm" onclick="toggleComplete('${t._id}', '${t.status}')">
+                    ${isDone ? 'Mở lại' : 'Hoàn thành'}
+                  </button>
+                  <button class="btn-sm btn-del" onclick="deleteTask('${t._id}')">Xóa</button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      } catch (err) {
+        showToast('Không tải được danh sách công việc');
+      }
+    };
+
+    window.viewDetail = async (id) => {
+      const res = await fetch(`${API_URL}/${id}`);
+      const data = await res.json();
+      const box = document.getElementById('detailBox');
+      box.style.display = 'block';
+      box.textContent = `GET /api/tasks/${id} (HTTP ${res.status}):\n` + JSON.stringify(data, null, 2);
+    };
+
+    window.editTask = async (id, oldTitle, oldPriority, oldStatus) => {
+      const title = prompt('Cập nhật tiêu đề:', oldTitle);
+      if (title === null) return;
+      const priority = prompt('Mức độ ưu tiên (low, medium, high):', oldPriority) || oldPriority;
+      const status = prompt('Trạng thái (pending, in-progress, completed):', oldStatus) || oldStatus;
+
+      const res = await fetch(`${API_URL}/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: title.trim(), priority, status })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        showToast('Đã cập nhật công việc');
+        loadTasks();
+      } else {
+        showToast(data.message || 'Cập nhật thất bại');
+      }
+    };
+
+    document.getElementById('taskForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        title: document.getElementById('title').value.trim(),
+        dueDate: document.getElementById('dueDate').value,
+        priority: document.getElementById('priority').value,
+        status: document.getElementById('status').value,
+        description: document.getElementById('description').value.trim()
+      };
+
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+
+      if (res.ok) {
+        e.target.reset();
+        showToast('Đã thêm công việc mới');
+        loadTasks();
+      } else {
+        showToast(data.message || 'Dữ liệu không hợp lệ');
+      }
+    });
+
+    window.toggleComplete = async (id, currentStatus) => {
+      const nextStatus = currentStatus === 'completed' ? 'pending' : 'completed';
+      const res = await fetch(`${API_URL}/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: nextStatus })
+      });
+      if (res.ok) {
+        showToast('Đã cập nhật trạng thái');
+        loadTasks();
+      }
+    };
+
+    window.deleteTask = async (id) => {
+      const res = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+      if (res.ok) {
+        showToast('Đã xóa công việc');
+        loadTasks();
+      }
+    };
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        loadTasks(btn.dataset.query);
+      });
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', () => loadTasks());
+
+    loadTasks();
+  </script>
+</body>
+</html>
