@@ -3,7 +3,26 @@
 Ứng dụng web xây dựng bằng **Node.js** và **Express Framework**, minh họa kiến trúc xử lý yêu cầu thông qua hệ thống Middleware tùy chỉnh. Tài liệu ghi chép đầy đủ quá trình thiết lập dự án, triển khai các route `/`, `/news`, `/admin`, `/stats`, cơ chế ghi nhật ký truy cập, bộ đếm số lượng yêu cầu gửi đến máy chủ, phân quyền truy cập trang quản trị bằng mã giả lập, xử lý mã trạng thái HTTP `200`, `403`, `404`, kiểm thử trên môi trường `localhost` cũng như quy trình triển khai lên Free Host và quan sát Server Logs trực tiếp.
 
 ---
+---
 
+## Đường link triển khai trên Render (Live Demo & Server Logs)
+
+- **Link GitHub:https://github.com/nguyen161026/Node.js/edit/main/Bai04/BT03/
+- **Link website Render:https://logs-voi-express.onrender.com/
+### Các đường dẫn kiểm tra trực tiếp trên Render
+
+| STT | Chức năng | Mã HTTP | Đường dẫn |
+|-----|-----------|---------|-----------|
+| 1 | Trang chủ | `200` | https://ten-du-an-bt03.onrender.com/ |
+| 2 | Trang tin tức | `200` | https://ten-du-an-bt03.onrender.com/news |
+| 3 | Trang quản trị (chặn quyền) | `403` | https://ten-du-an-bt03.onrender.com/admin |
+| 4 | Trang quản trị (đúng mã) | `200` | https://ten-du-an-bt03.onrender.com/admin?token=ADMIN2026 |
+| 5 | Thống kê lưu lượng & log | `200` | https://ten-du-an-bt03.onrender.com/stats |
+| 6 | Đường dẫn không tồn tại | `404` | https://ten-du-an-bt03.onrender.com/khong-ton-tai |
+
+### Ảnh chụp kết quả triển khai & Server Logs trên Render
+
+![Render Logs and Live](images/07-render-logs-and-live.png)
 ## Mục lục
 
 1. [Tổng quan bài thực hành và mục tiêu kỹ thuật](#tổng-quan-bài-thực-hành-và-mục-tiêu-kỹ-thuật)
