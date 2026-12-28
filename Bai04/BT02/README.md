@@ -14,7 +14,27 @@
 6. [Xử lý lỗi thường gặp và lưu ý khi vận hành](#xử-lý-lỗi-thường-gặp-và-lưu-ý-khi-vận-hành)
 
 ---
+---
 
+## Đường link triển khai trên Render (Live Demo)
+
+- **Link GitHub:https://github.com/nguyen161026/Node.js/edit/main/Bai04/BT02
+- **Link website Render:https://expressjs-hqul.onrender.com/products
+
+### Các đường dẫn kiểm tra trực tiếp trên Render
+
+| STT | Chức năng | Đường dẫn |
+|-----|-----------|-----------|
+| 1 | Trang chủ (chuyển hướng về danh sách) | https://ten-du-an-bt02.onrender.com/ |
+| 2 | Danh sách sản phẩm | https://ten-du-an-bt02.onrender.com/products |
+| 3 | Xem chi tiết sản phẩm (ví dụ `id = 1`) | https://ten-du-an-bt02.onrender.com/products/1 |
+| 4 | Tìm kiếm theo tên (ví dụ `Laptop`) | https://ten-du-an-bt02.onrender.com/search?name=Laptop |
+| 5 | Lọc theo giá tối đa (ví dụ `20000000`) | https://ten-du-an-bt02.onrender.com/filter?maxPrice=20000000 |
+| 6 | Kiểm tra lỗi 404 (không tìm thấy) | https://ten-du-an-bt02.onrender.com/products/999 |
+
+### Ảnh chụp kết quả triển khai trên Render
+
+![Deploy Render](images/07-render-deploy.png)
 ## Tổng quan và yêu cầu bài toán
 
 Ứng dụng phục vụ nhu cầu quản lý danh mục sản phẩm cơ bản trên nền tảng web sử dụng Express:
