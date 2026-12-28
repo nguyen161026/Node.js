@@ -167,13 +167,19 @@ Bước 7: Truy cập địa chỉ website do Render cung cấp.
 
 ## 11. Kết quả triển khai
 
-Link GitHub:
-[Điền link repository GitHub]
+- Link GitHub: https://github.com/nguyen161026/Node.js/edit/main/Bai04/BT01
+- Link website Render (Demo):https://my-portfolio-8mx1.onrender.com/
+### Các đường dẫn kiểm tra trực tiếp trên Render
+| STT | Chức năng | Đường dẫn |
+|-----|-----------|-----------|
+| 1 | Trang chủ | https://ten-du-an.onrender.com/ |
+| 2 | Giới thiệu | https://ten-du-an.onrender.com/about |
+| 3 | Kỹ năng | https://ten-du-an.onrender.com/skills |
+| 4 | Sở thích | https://ten-du-an.onrender.com/hobbies |
+| 5 | Liên hệ | https://ten-du-an.onrender.com/contact |
+| 6 | Lỗi 404 | https://ten-du-an.onrender.com/khong-ton-tai |
 
-Link website:
-[Điền link website Render]
-
-Ảnh chụp website sau khi triển khai:
+**Ảnh chụp website sau khi triển khai:**
 Chèn ảnh tại đây.
 
 ## 12. Kết luận
