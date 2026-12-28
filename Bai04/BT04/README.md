@@ -4,6 +4,24 @@
 
 ---
 
+## Đường link triển khai trên Render (Live Demo & Auto-Deploy)
+
+- **Link GitHub:https://github.com/nguyen161026/Node.js/edit/main/Bai04/BT04
+- **Link website Render:https://express-and-pug.onrender.com
+
+### Các đường dẫn kiểm tra trực tiếp trên Render
+
+| STT | Chức năng | Phương thức | Đường dẫn |
+|-----|-----------|-------------|-----------|
+| 1 | Trang biểu mẫu nhập điểm | `GET` | https://ten-du-an-bt04.onrender.com/ |
+| 2 | Gửi điểm & tính xếp loại | `POST` | https://ten-du-an-bt04.onrender.com/calculate |
+| 3 | Kiểm tra lỗi 404 (đường dẫn sai) | `GET` | https://ten-du-an-bt04.onrender.com/khong-ton-tai |
+
+### Ảnh chụp kết quả triển khai & cập nhật qua GitHub
+
+- **Triển khai lần đầu:** ![Deploy First](images/05-deploy-first.png)
+- **Cập nhật sau khi push GitHub:** ![Deploy Updated](images/06-deploy-updated.png)
+
 ## Mục lục
 
 1. [Tổng quan bài thực hành và yêu cầu chức năng](#tổng-quan-bài-thực-hành-và-yêu-cầu-chức-năng)
