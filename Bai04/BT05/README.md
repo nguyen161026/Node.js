@@ -185,9 +185,16 @@ Mở trình duyệt và truy cập địa chỉ: **`http://localhost:3000`**
 
 ### 3. Đường link ứng dụng đã triển khai thành công
 
-- **Link ứng dụng trực tuyến**: `https://quan-ly-sach-mvc-bt05.onrender.com` *(cập nhật chính xác URL Render của bạn sau khi deploy)*
+### 3. Đường link ứng dụng đã triển khai thành công
 
----
+- **Link repository GitHub (`Bai04/Bt05`):https://github.com/nguyen161026/Node.js/edit/main/Bai04/BT05
+- **Link ứng dụng trực tuyến (Render):
+| STT | Chức năng kiểm thử | Đường dẫn trên Render |
+| :-: | :--- | :--- |
+| 1 | Trang danh sách sách | https://quan-ly-sach-mvc-bt05.onrender.com/ |
+| 2 | Form thêm sách mới | https://quan-ly-sach-mvc-bt05.onrender.com/books/create |
+| 3 | Chi tiết sách (ví dụ mã `S001`) | https://quan-ly-sach-mvc-bt05.onrender.com/books/S001 |
+| 4 | Kiểm tra trang lỗi `404` | https://quan-ly-sach-mvc-bt05.onrender.com/khong-ton-tai |
 
 ## Quy Cách Nộp Bài Trên GitHub
 
