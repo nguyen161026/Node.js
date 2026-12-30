@@ -74,8 +74,8 @@ NodeJS/
 
 ## 5. Phần 2: Triển khai trên Free Host & Đường link ứng dụng
 
-- **Link repository GitHub (`Bai05/QuanlyCV`):https://github.com/nguyen161026/Node.js/edit/main/Bai05/QuanlyCV/
-- **Link API / Website trên Render:https://restful-api-0n9c.onrender.com/
+- **Link repository GitHub (`Bai05/QuanlyCV`): https://github.com/nguyen161026/Node.js/edit/main/Bai05/QuanlyCV
+- **Link API / Website trên Render: https://restful-api-0n9c.onrender.com/
 ### Các endpoint kiểm tra trực tiếp trên Render
 
 | STT | Chức năng | Phương thức | Đường dẫn |
