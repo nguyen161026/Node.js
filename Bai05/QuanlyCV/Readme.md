@@ -93,23 +93,3 @@ NodeJS/
         └── server.js
         ---
 
-## 5. Phần 2: Triển khai trên Free Host & Đường link ứng dụng
-
-- **Link repository GitHub (`Bai05/QuanlyCV`): https://github.com/nguyen161026/Node.js/edit/main/Bai05/QuanlyCV
-- **Link API / Website trên Render: https://restful-api-0n9c.onrender.com/
-### Các endpoint kiểm tra trực tiếp trên Render
-
-| STT | Chức năng | Phương thức | Đường dẫn |
-| :-: | :--- | :---: | :--- |
-| 1 | Giao diện web (nếu có) | `GET` | `https://quanlycv-api.onrender.com/` |
-| 2 | Lấy danh sách công việc | `GET` | `https://quanlycv-api.onrender.com/api/tasks` |
-| 3 | Lọc theo trạng thái / độ ưu tiên | `GET` | `https://quanlycv-api.onrender.com/api/tasks?status=pending&priority=high` |
-| 4 | Tạo công việc mới | `POST` | `https://quanlycv-api.onrender.com/api/tasks` |
-| 5 | Xem chi tiết công việc | `GET` | `https://quanlycv-api.onrender.com/api/tasks/<id>` |
-| 6 | Cập nhật công việc | `PUT` | `https://quanlycv-api.onrender.com/api/tasks/<id>` |
-| 7 | Xóa công việc | `DELETE` | `https://quanlycv-api.onrender.com/api/tasks/<id>` |
-
-### Lưu ý cấu hình khi deploy `QuanlyCV` trên Render
-- **Environment Variables:** Thêm `MONGODB_URI` (chuỗi kết nối MongoDB Atlas, không dùng `localhost`) và `PORT` (nếu cần).
-- **MongoDB Atlas Network Access:** Cho phép `0.0.0.0/0` (hoặc IP outbound của Render) để server không bị lỗi từ chối kết nối.
-- **Ảnh chụp minh chứng:** Chèn ảnh kết quả deploy Render & test Postman tại đây.
